@@ -1,0 +1,139 @@
+@import "mocha.css";
+
+* {
+  font-family: "Inter", "JetBrainsMono Nerd Font";
+  font-size: 1.1rem;
+  min-height: 0;
+  border-radius: 0.75rem;
+  transition: all 0.1s ease-in-out;
+}
+
+*:hover {
+  background: @surface2;
+}
+
+tooltip {
+  background: alpha(@surface0, 0.9);
+  color: @rosewater;
+}
+
+#waybar {
+  background: transparent;
+  color: @text;
+}
+
+#workspaces {
+  background: alpha(@surface0, 0.9);
+  margin: 0.75rem 0rem 0rem 1rem;
+  padding: 0.35rem;
+}
+
+#workspaces button {
+  color: @rosewater;
+  border-radius: 50%;
+  padding: 0.25rem 0.25rem;
+  margin: 0rem 0.25rem;
+}
+
+#workspaces button.visible {
+  color: @sapphire;
+}
+
+#workspaces button.active {
+  background: alpha(@surface2, 0.9);
+}
+
+#workspaces button:hover {
+  background: alpha(@overlay0, 0.9);
+  box-shadow: inherit;
+  text-shadow: inherit;
+  border-color: transparent;
+}
+
+#custom-music,
+#bluetooth,
+#network,
+#clock,
+#pulseaudio,
+#custom-lock,
+#custom-suspend {
+  background: alpha(@surface0, 0.9);
+  padding: 0.35rem;
+  margin: 0.75rem 0rem 0rem 0rem;
+}
+
+#custom-music:hover,
+#bluetooth:hover,
+#network:hover,
+#clock:hover,
+#pulseaudio:hover,
+#custom-lock:hover,
+#custom-suspend:hover {
+  background: alpha(@surface1, 0.9);
+  box-shadow: inherit;
+  text-shadow: inherit;
+  border-color: transparent;
+}
+
+#custom-music {
+  color: @green;
+}
+
+#bluetooth {
+  border-radius: 0.75rem 0rem 0rem 0.75rem;
+  color: @blue;
+  margin-left: 1rem;
+  padding-left: 1rem;
+  padding-right: 0.5rem;
+}
+
+#bluetooth.disabled, #bluetooth.off {
+  color: @overlay2;
+}
+
+#network {
+  color: @flamingo;
+  border-radius: 0rem 0rem 0rem 0rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+#network.disabled, #network.disconnected {
+  color: @overlay2;
+}
+
+#pulseaudio {
+  color: @maroon;
+  border-radius: 0rem 0rem 0rem 0rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+#pulseaudio.muted {
+  color: @overlay2;
+}
+
+#clock {
+  color: @pink;
+  border-radius: 0rem 0.75rem 0.75rem 0rem;
+  margin-right: 0.5rem;
+  padding-left: 0.5rem;
+  padding-right: 1rem;
+}
+
+#custom-lock {
+  border-radius: 0.75rem 0rem 0rem 0.75rem;
+  color: @lavender;
+  margin-left: 0.5rem;
+  padding: 0rem 1rem;
+  padding-left: 1rem;
+  padding-right: 0.75rem;
+}
+
+#custom-suspend {
+  border-radius: 0rem 0.75rem 0.75rem 0rem;
+  color: @rosewater;
+  padding-right: 1rem;
+  padding-left: 0.75rem;
+  margin-right: 1rem;
+}

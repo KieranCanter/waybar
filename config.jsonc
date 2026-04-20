@@ -1,0 +1,104 @@
+{
+    "layer": "top",
+    "position": "top",
+    "reload-style-on-change": true,
+    "modules-left": [
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "custom/music"
+    ],
+    "modules-right": [
+        "bluetooth",
+        "network",
+        "pulseaudio",
+        "clock",
+        "custom/lock",
+        "custom/suspend"
+    ],
+    "hyprland/workspaces": {
+        "show-special": true,
+        "special-visible-only": true,
+        "format": "{icon}",
+        "format-icons": {
+            "special": " "
+        }
+    },
+    "custom/music": {
+        "format": "   {}",
+        "escape": true,
+        "interval": 5,
+        "tooltip": false,
+        "exec": "playerctl metadata --format='{{artist}}: {{ title }}'",
+        "on-click": "playerctl play-pause",
+        "max-length": 50
+    },
+    "bluetooth": {
+        "format": "",
+        "format-off": "󰂲",
+        "format-connected": " {device_alias}",
+        "format-connected-battery": " {device_alias} {device_battery_percentage}%",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+        "on-click": "bash -c 'if [ $(bluetoothctl show | grep -c \"Powered: yes\") -eq 1 ]; then bluetoothctl power off; else bluetoothctl power on; fi'"
+    },
+    "network": {
+        "interval": 2,
+        "format-wifi": "󰖩 ",
+        "format-ethernet": " ",
+        "format-linked": "󰲜 {ifname} (No IP)",
+        "format-disconnected": "󰲜 Disconnected",
+        "format-disabled": "󰲜 Disabled",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "tooltip-format-ethernet": "{ifname} via {gwaddr}\n󰇚 {bandwidthDownBits} 󰕒 {bandwidthUpBits}",
+        "tooltip-format-wifi": "SSID: {essid}\n{signalStrength}% ({signaldBm}dBm)\n󰇚 {bandwidthDownBits} 󰕒 {bandwidthUpBits}"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-bluetooth": "󰂯{icon} {volume}%",
+        "format-muted": "   {volume}%",
+        "format-icons": {
+            "default": [
+                "  ",
+                "  ",
+                "  "
+            ]
+        },
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click-middle": "pavucontrol"
+    },
+    "clock": {
+        "timezone": "America/New_York",
+        "format": "󰥔  {:%H:%M}",
+        "format-alt": "󰃭  {:%m/%d/%Y}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "format": {
+                "months": "<span color='#fab387'><b>{}</b></span>",
+                "days": "<span color='#f5e0dc'><b>{}</b></span>",
+                "weekdays": "<span color='#f5c2e7'><b>{}</b></span>",
+                "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions": {
+            "on-click-middle": "shift_reset",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+    "custom/lock": {
+        "tooltip": true,
+        "tooltip-format": "lock",
+        "on-click": "hyprlock",
+        "format": "󰌾"
+    },
+    "custom/suspend": {
+        "tooltip": true,
+        "tooltip-format": "suspend",
+        "on-click": "systemctl suspend",
+        "format": "󰤄"
+    }
+}
